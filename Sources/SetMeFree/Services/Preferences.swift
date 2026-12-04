@@ -11,16 +11,22 @@ enum Preferences {
     static var isBundled: Bool { Bundle.main.bundleURL.pathExtension == "app" }
 
     static var launchAtLogin: Bool {
-        get { isBundled && SMAppService.mainApp.status == .enabled }
-        set {
-            guard isBundled else { return }
+        isBundled && SMAppService.mainApp.status == .enabled
+    }
+
+    /// SMAppService.register() talks to backgroundtaskmanagementd synchronously and can
+    /// take seconds: never call it on the main thread. Returns the resulting state.
+    nonisolated static func setLaunchAtLogin(_ enabled: Bool) async -> Bool {
+        await Task.detached(priority: .userInitiated) {
+            guard Bundle.main.bundleURL.pathExtension == "app" else { return false }
+            let service = SMAppService.mainApp
             do {
-                if newValue { try SMAppService.mainApp.register() }
-                else { try SMAppService.mainApp.unregister() }
+                if enabled { try service.register() } else { try service.unregister() }
             } catch {
                 NSLog("SetMeFree: launch at login failed: \(error)")
             }
-        }
+            return service.status == .enabled
+        }.value
     }
 
     static var notifyOnPressure: Bool {

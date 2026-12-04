@@ -42,8 +42,12 @@ struct PanelView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 4) {
-                Toggle("Obre en iniciar sessió", isOn: Binding(
-                    get: { monitor.launchAtLogin }, set: { monitor.launchAtLogin = $0 }))
+                HStack {
+                    Toggle("Obre en iniciar sessió", isOn: Binding(
+                        get: { monitor.launchAtLogin }, set: { monitor.setLaunchAtLogin($0) }))
+                        .disabled(monitor.isUpdatingLogin)
+                    if monitor.isUpdatingLogin { ProgressView().controlSize(.mini) }
+                }
                 Toggle("Avisa'm si la memòria està sota pressió", isOn: Binding(
                     get: { monitor.notifyOnPressure }, set: { monitor.notifyOnPressure = $0 }))
             }

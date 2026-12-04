@@ -13,8 +13,17 @@ final class MemoryMonitor {
     /// PIDs we asked to quit and are still running.
     private(set) var quitting: Set<pid_t> = []
 
-    var launchAtLogin: Bool = Preferences.launchAtLogin {
-        didSet { Preferences.launchAtLogin = launchAtLogin; launchAtLogin = Preferences.launchAtLogin }
+    private(set) var launchAtLogin: Bool = Preferences.launchAtLogin
+    private(set) var isUpdatingLogin = false
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        guard !isUpdatingLogin else { return }
+        isUpdatingLogin = true
+        launchAtLogin = enabled // optimistic, so the checkbox reacts immediately
+        Task {
+            self.launchAtLogin = await Preferences.setLaunchAtLogin(enabled)
+            self.isUpdatingLogin = false
+        }
     }
     var notifyOnPressure: Bool = Preferences.notifyOnPressure {
         didSet { Preferences.notifyOnPressure = notifyOnPressure }
