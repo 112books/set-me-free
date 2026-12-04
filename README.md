@@ -32,7 +32,7 @@ Més informació i captures: **https://linuxbcn.com/projectes/setmefree/**
 ## Instal·lació des del codi
 
 ```bash
-git clone <URL-DEL-REPOSITORI> set-me-free
+git clone https://github.com/112books/set-me-free.git set-me-free
 cd set-me-free
 ./scripts/bundle.sh
 cp -R build/SetMeFree.app /Applications/
@@ -71,7 +71,7 @@ L'app no deixa cap altre fitxer al sistema.
 
 ## Descàrrega directa
 
-A la pàgina de [Releases](../../releases) hi ha l'app ja compilada (`SetMeFree-x.y.z.zip`). Vegeu "Si macOS bloqueja l'app" més amunt.
+A la pàgina de [Releases](https://github.com/112books/set-me-free/releases) hi ha l'app ja compilada (`SetMeFree-x.y.z.zip`). Vegeu "Si macOS bloqueja l'app" més amunt.
 
 ## Desenvolupament
 
