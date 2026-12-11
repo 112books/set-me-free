@@ -37,6 +37,8 @@ Una sola ordre (el nom complet fa que Homebrew refiï només d'aquesta cask):
 brew install --cask 112books/tap/set-me-free
 ```
 
+Si ja tenies l'app instal·lada a mà, Homebrew no la sobreescriurà: tanca-la, esborra `/Applications/SetMeFree.app` i torna-ho a provar.
+
 O bé, si prefereixes fer el tap primer:
 
 ```bash

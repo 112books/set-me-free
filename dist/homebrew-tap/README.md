@@ -13,6 +13,8 @@ trusts just this cask, nothing else):
 brew install --cask 112books/tap/set-me-free
 ```
 
+> **Coming from a manual install?** Homebrew refuses to overwrite an app it did not install. Quit the app, delete `/Applications/SetMeFree.app`, then run the command above.
+
 Or tap first and trust the cask explicitly:
 
 ```bash
