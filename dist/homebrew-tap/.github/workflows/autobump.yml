@@ -1,0 +1,51 @@
+name: Autobump
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    name: Update cask to the latest upstream release
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump version and sha256
+        run: |
+          set -euo pipefail
+          REPO=112books/set-me-free
+          CASK=Casks/set-me-free.rb
+          TAG=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" | jq -r .tag_name)
+          VERSION=${TAG#v}
+          URL="https://github.com/$REPO/releases/download/$TAG/SetMeFree-$VERSION.zip"
+          TMP=$(mktemp -d)
+          curl -fsSL -o "$TMP/app.zip" "$URL"
+          SHA=$(shasum -a 256 "$TMP/app.zip" | cut -d' ' -f1)
+
+          # Homebrew extracts casks with unzip: if that leaves AppleDouble files the ad hoc
+          # signature breaks and the app will not start. Keep the last good version instead.
+          mkdir -p "$TMP/x"
+          unzip -qq "$TMP/app.zip" -d "$TMP/x"
+          if find "$TMP/x" -name '._*' | grep -q . || ! codesign --verify --strict --deep "$TMP/x/SetMeFree.app"; then
+            echo "::warning::$TAG is unusable for Homebrew (broken signature after unzip); not bumping"
+            exit 0
+          fi
+
+          CURRENT=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$CASK")
+          echo "upstream: $VERSION / current: $CURRENT"
+          if [ "$CURRENT" = "$VERSION" ] && grep -q "$SHA" "$CASK"; then
+            echo "Already up to date"
+            exit 0
+          fi
+          sed -i '' "s/^  version ".*"$/  version "$VERSION"/" "$CASK"
+          sed -i '' "s/^  sha256 ".*"$/  sha256 "$SHA"/" "$CASK"
+          ruby -c "$CASK"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "set-me-free $VERSION"
+          git push

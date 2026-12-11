@@ -26,8 +26,24 @@ Més informació i captures: **https://linuxbcn.com/projectes/setmefree/**
 
 ## Requisits
 
-- macOS 14 o posterior, amb Apple Silicon o Intel.
+- macOS 14 o posterior. El binari publicat és **arm64** (Apple Silicon); en un Mac Intel, compila'l tu.
 - Per compilar: Swift 6 (n'hi ha prou amb les Command Line Tools: `xcode-select --install`).
+
+## Instal·lació amb Homebrew
+
+```bash
+brew tap 112books/tap
+brew install --cask set-me-free
+```
+
+Actualitzar: `brew upgrade --cask set-me-free`
+
+Desinstal·lar: `brew uninstall --zap --cask set-me-free`
+
+L'app està signada "ad hoc", sense certificat d'Apple, així que macOS la bloqueja el primer cop que s'obre (també si l'instal·les amb Homebrew). Ho pots resoldre de dues maneres:
+
+- Executa `xattr -dr com.apple.quarantine /Applications/SetMeFree.app`, o bé
+- Ves a **Configuració del Sistema → Privadesa i seguretat → Obrir igualment**.
 
 ## Instal·lació des del codi
 
@@ -71,7 +87,17 @@ L'app no deixa cap altre fitxer al sistema.
 
 ## Descàrrega directa
 
-A la pàgina de [Releases](https://github.com/112books/set-me-free/releases) hi ha l'app ja compilada (`SetMeFree-x.y.z.zip`). Vegeu "Si macOS bloqueja l'app" més amunt.
+A la pàgina de [Releases](https://github.com/112books/set-me-free/releases) hi ha l'app ja compilada (`SetMeFree-x.y.z.zip`). Descomprimeix-la amb el Finder o amb `ditto -x -k` (no amb `unzip`, que trencaria la signatura de l'app). Vegeu "Si macOS bloqueja l'app" més amunt.
+
+## Publicar una versió
+
+```bash
+./scripts/release.sh                     # compila, empaqueta net i verifica la signatura
+gh release create v0.2.2 build/SetMeFree-0.2.2.zip --title "Set Me Free 0.2.2" --notes-file docs/RELEASE_NOTES.md
+./scripts/publish-tap.sh                 # fixa version+sha256 al tap i el publica
+```
+
+El tap viu a `dist/homebrew-tap/` i es publica com a `112books/homebrew-tap`. Un GitHub Action diari l'actualitza sol quan surt una versió nova.
 
 ## Desenvolupament
 
