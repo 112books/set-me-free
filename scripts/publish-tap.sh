@@ -65,4 +65,4 @@ fi
 git commit --quiet -m "set-me-free $VERSION"
 git push --quiet origin HEAD:main
 echo "Fet: https://github.com/$REPO"
-echo "Prova-ho: brew tap 112books/tap && brew install --cask set-me-free"
+echo "Prova-ho: brew install --cask 112books/tap/set-me-free"

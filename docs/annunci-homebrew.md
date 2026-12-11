@@ -8,11 +8,10 @@ i a la nota de premsa/entrada del blog.
 ## Set Me Free ja s'instal·la amb Homebrew
 
 **Set Me Free**, l'app de barra de menús per vigilar i alliberar la memòria RAM del Mac,
-ara es pot instal·lar amb dues ordres:
+ara es pot instal·lar amb una sola ordre:
 
 ```bash
-brew tap 112books/tap
-brew install --cask set-me-free
+brew install --cask 112books/tap/set-me-free
 ```
 
 I per actualitzar-la quan surti una versió nova:
@@ -20,6 +19,22 @@ I per actualitzar-la quan surti una versió nova:
 ```bash
 brew upgrade --cask set-me-free
 ```
+
+Si prefereixes separar els passos (o ja tens el tap), l'equivalent és:
+
+```bash
+brew tap 112books/tap
+brew trust --cask 112books/tap/set-me-free
+brew install --cask set-me-free
+```
+
+### Per què cal el `brew trust`
+
+Des de Homebrew 6.0.0, les casks dels taps de tercers són codi Ruby que Homebrew no carrega
+si no li ho dius explícitament. És una mesura de seguretat de Homebrew, no pas de l'app:
+`brew trust` només autoritza carregar la recepta d'instal·lació (i es pot revocar amb
+`brew untrust --cask 112books/tap/set-me-free`). Si escrius el nom complet de la cask,
+Homebrew només refia d'aquella cask i no de la resta del tap.
 
 A partir d'ara no cal descarregar zip ni arrossegar res a `/Applications`. El tap és el
 repositori [112books/homebrew-tap](https://github.com/112books/homebrew-tap) i s'actualitza

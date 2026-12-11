@@ -306,8 +306,8 @@ func confirmAndQuit(_ app: NSRunningApplication) {
 - [x] `dist/homebrew-tap/` amb la cask `set-me-free`, `livecheck`, workflow de lint i workflow d'autobump diari.
 - [x] `scripts/publish-tap.sh`: fixa `version` + `sha256` al cask a partir de l'última release i publica el tap `112books/homebrew-tap`. Rebutja un zip que no passi la verificació (vegeu §9).
 - [x] `scripts/release.sh` empaqueta sense fitxers `._*` i verifica la signatura de l'app descomprimida amb `unzip`.
-- [x] Versió 0.2.2 publicada el 2026-12-11 i tap `112books/homebrew-tap` creat (cask a 0.2.2, sha256 `b1610ea6…`; asset verificat amb `unzip` + `codesign --verify --strict`). **Pendent la prova manual:** `brew tap 112books/tap && brew install --cask set-me-free`.
-- **Acceptació:** `brew tap 112books/tap && brew install --cask set-me-free` instal·la l'app, arrenca després del `xattr` i `brew upgrade --cask set-me-free` la manté al dia.
+- [x] Versió 0.2.2 publicada el 2026-12-11 i tap `112books/homebrew-tap` creat (cask a 0.2.2, sha256 `b1610ea6…`; asset verificat amb `unzip` + `codesign --verify --strict`). **Pendent la prova manual:** `brew install --cask 112books/tap/set-me-free`.
+- **Acceptació:** `brew install --cask 112books/tap/set-me-free` instal·la l'app, arrenca després del `xattr` i `brew upgrade --cask set-me-free` la manté al dia.
 - **Nota:** entrar a `homebrew/cask` (l'oficial, sense tap) no és possible ara mateix: exigeix notabilitat (90 forks/watchers o 225 stars per a autosubmissió) i que l'app passi els checks de Gatekeeper, és a dir, notarització amb un compte d'Apple Developer de pagament.
 
 ## 8. Ordres útils
@@ -334,6 +334,7 @@ sysctl vm.swapusage
 - Release: `./scripts/release.sh` genera `build/SetMeFree-<versió>.zip` i mostra l'ordre `gh release create`.
 - **El zip de release no pot tenir fitxers `._*`**: Homebrew descomprimeix les casks amb `/usr/bin/unzip`, que els materialitza dins del bundle i trenca la signatura ad hoc (`a sealed resource is missing or invalid`); en Apple Silicon l'app llavors no arrenca. Per això `release.sh` fa servir `ditto -c -k --keepParent --norsrc --noextattr --noacl --noqtn` i després verifica amb `unzip` + `codesign --verify --strict`.
 - Homebrew 7 ja **no** té l'opció `--no-quarantine`: per obrir una app no notaritzada cal `xattr -dr com.apple.quarantine` o **Obrir igualment** a Configuració del Sistema.
+- **Homebrew 6+ exigeix confiança explícita per als taps de tercers**: `brew tap X` sol no basta; `brew install --cask set-me-free` falla amb `Refusing to load cask … from untrusted tap`. Tres solucions: `brew trust --cask 112books/tap/set-me-free` (recomanada), `brew trust --tap 112books/tap`, o instal·lar amb el nom complet `brew install --cask 112books/tap/set-me-free`, que només refia d'aquella cask i és el que posem a la web. La confiança es desa a `~/.homebrew/trust.json` i es revoca amb `brew untrust --cask 112books/tap/set-me-free`.
 - Pendent: reduir el consum de RAM de l'app (ara uns 70 MB; l'objectiu és menys de 30 MB).
 
 - Swift 6 amb concurrència estricta: les variables globals de C (`vm_kernel_page_size`, etc.) donen error. Fes servir `getpagesize()`.

@@ -31,8 +31,17 @@ Més informació i captures: **https://linuxbcn.com/projectes/setmefree/**
 
 ## Instal·lació amb Homebrew
 
+Una sola ordre (el nom complet fa que Homebrew refiï només d'aquesta cask):
+
+```bash
+brew install --cask 112books/tap/set-me-free
+```
+
+O bé, si prefereixes fer el tap primer:
+
 ```bash
 brew tap 112books/tap
+brew trust --cask 112books/tap/set-me-free   # Homebrew 6+ no carrega taps de tercers sense permís
 brew install --cask set-me-free
 ```
 

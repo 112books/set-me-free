@@ -6,10 +6,35 @@ or quit them safely.
 
 ## Install
 
+The shortest way (Homebrew 6+ treats third-party taps as untrusted; a fully qualified name
+trusts just this cask, nothing else):
+
+```bash
+brew install --cask 112books/tap/set-me-free
+```
+
+Or tap first and trust the cask explicitly:
+
 ```bash
 brew tap 112books/tap
+brew trust --cask 112books/tap/set-me-free
 brew install --cask set-me-free
 ```
+
+In a `Brewfile`:
+
+```ruby
+tap "112books/tap", trusted: true
+cask "set-me-free"
+```
+
+### Why the trust step
+
+Casks are Ruby code, so since Homebrew 6.0.0 non-official taps are not loaded until you
+trust them. `brew trust` only authorises loading the package definition; it does not change
+anything else. Revoke it with `brew untrust --cask 112books/tap/set-me-free`.
+
+### After installing
 
 The app is signed ad hoc (no Apple Developer certificate), so macOS quarantines it on first
 launch. Allow it once — either remove the quarantine flag:
@@ -32,7 +57,7 @@ new release is published upstream, so `brew upgrade` always picks up the latest 
 ## Uninstall
 
 ```bash
-brew uninstall --cask set-me-free   # brew uninstall --zap --cask set-me-free also removes preferences
+brew uninstall --zap --cask set-me-free   # --zap also removes preferences
 ```
 
 ## Notes
