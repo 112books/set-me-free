@@ -64,6 +64,77 @@ compilar des del codi.
 
 ---
 
+---
+
+## Correcció per a la pàgina del projecte (CA i EN)
+
+La pàgina diu `brew tap 112books/tap` + `brew install --cask set-me-free`. Amb Homebrew 6+ això
+falla amb `Error: Refusing to load cask 112books/tap/set-me-free from untrusted tap`. Cal
+canviar-ho per l'ordre única amb el nom complet (Homebrew demana confirmació del `trust` i
+instal·la), o afegir el `brew trust`.
+
+### CA — bloc de Homebrew
+
+```
+La manera més fàcil — Homebrew: l'app és instal·lable amb Homebrew des del nostre tap
+(112books/homebrew-tap), amb una sola ordre:
+
+    brew install --cask 112books/tap/set-me-free
+
+Homebrew et preguntarà si vols confiar en aquesta cask (respondre «y»): des de Homebrew 6
+les casks de taps de tercers no es carreguen sense permís explícit. Només autoritza aquesta
+cask, no la resta del tap.
+
+I per actualitzar-la quan surti una versió nova:
+
+    brew upgrade --cask set-me-free
+
+El nom complet és important: brew install --cask set-me-free tot sol no la troba, perquè no
+és al catàleg central de Homebrew. El tap s'actualitza poques hores després de cada versió.
+
+L'app queda a /Applications. Com que està signada ad hoc (sense certificat d'Apple), macOS la
+bloqueja el primer cop; es resol un sol cop amb:
+
+    xattr -dr com.apple.quarantine /Applications/SetMeFree.app
+
+o bé amb Configuració del Sistema → Privadesa i seguretat → Obrir igualment.
+```
+
+### EN — Homebrew block
+
+```
+The easy way — Homebrew: the app is installable with Homebrew from our tap
+(112books/homebrew-tap), in a single command:
+
+    brew install --cask 112books/tap/set-me-free
+
+Homebrew will ask whether to trust this cask (answer "y"): since Homebrew 6, casks from
+third-party taps are not loaded without explicit permission. This only authorises this one
+cask, not the whole tap.
+
+And to update it when a new version comes out:
+
+    brew upgrade --cask set-me-free
+
+The fully qualified name matters: brew install --cask set-me-free on its own won't find it,
+because it isn't in Homebrew's central catalogue. The tap is updated a few hours after each
+release.
+
+The app lands in /Applications. As it is signed ad hoc (no Apple certificate), macOS blocks
+it the first time; it's a one-off fix with:
+
+    xattr -dr com.apple.quarantine /Applications/SetMeFree.app
+
+or System Settings → Privacy & Security → Open Anyway.
+```
+
+### També a la secció «Com desinstal·lar-la»
+
+Si s'ha instal·lat amb Homebrew, l'ordre és `brew uninstall --zap --cask set-me-free`
+(`--zap` esborra també les preferències). Les instruccions de compilació (`./scripts/uninstall.sh`)
+només s'apliquen a qui l'ha instal·lada des del codi. I si es vol revocar la confiança del tap:
+`brew untrust --cask 112books/tap/set-me-free`.
+
 ## Suggeriments d'edició per a la pàgina del projecte
 
 1. Afegir l'apartat d'instal·lació amb Homebrew **abans** de l'apartat de descàrrega directa.
