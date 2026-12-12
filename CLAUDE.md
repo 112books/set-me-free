@@ -306,8 +306,10 @@ func confirmAndQuit(_ app: NSRunningApplication) {
 - [x] `dist/homebrew-tap/` amb la cask `set-me-free`, `livecheck`, workflow de lint i workflow d'autobump diari.
 - [x] `scripts/publish-tap.sh`: fixa `version` + `sha256` al cask a partir de l'última release i publica el tap `112books/homebrew-tap`. Rebutja un zip que no passi la verificació (vegeu §9).
 - [x] `scripts/release.sh` empaqueta sense fitxers `._*` i verifica la signatura de l'app descomprimida amb `unzip`.
-- [x] Versió 0.2.2 publicada el 2026-12-11 i tap `112books/homebrew-tap` creat (cask a 0.2.2, sha256 `b1610ea6…`; asset verificat amb `unzip` + `codesign --verify --strict`). **Pendent la prova manual:** `brew install --cask 112books/tap/set-me-free`.
-- **Acceptació:** `brew install --cask 112books/tap/set-me-free` instal·la l'app, arrenca després del `xattr` i `brew upgrade --cask set-me-free` la manté al dia.
+- [x] Versió 0.2.2 publicada el 2026-12-11 i tap `112books/homebrew-tap` creat (cask a 0.2.2, sha256 `b1610ea6…`; asset verificat amb `unzip` + `codesign --verify --strict`).
+- [x] **Instal·lació provada el 2026-12-12**: `brew install --cask 112books/tap/set-me-free` → `🍺 set-me-free was successfully installed!`; `/opt/homebrew/Caskroom/set-me-free/0.2.2` apunta a `/Applications/SetMeFree.app`, versió 0.2.2, `codesign -v --strict` sense errors i sense atribut de quarantena després del `xattr`.
+- **Acceptació:** `brew install --cask 112books/tap/set-me-free` instal·la l'app i arrenca després del `xattr` (comprovat); `brew upgrade --cask set-me-free` no ha de fer res mentre la cask i la release coincideixin.
+- **Comptador de descàrregues**: cada descàrrega d'asset compta. `publish-tap.sh` en fa 1 per release (per calcular el `sha256`) i l'autobump diari en feia 1 al dia; ara l'autobump surt abans de baixar res si el tag de la release ja coincideix amb la `version` de la cask. Per llegir el número, resta 1 per release publicada.
 - **Nota:** entrar a `homebrew/cask` (l'oficial, sense tap) no és possible ara mateix: exigeix notabilitat (90 forks/watchers o 225 stars per a autosubmissió) i que l'app passi els checks de Gatekeeper, és a dir, notarització amb un compte d'Apple Developer de pagament.
 
 ## 8. Ordres útils
