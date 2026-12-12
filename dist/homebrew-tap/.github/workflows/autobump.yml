@@ -22,6 +22,16 @@ jobs:
           CASK=Casks/set-me-free.rb
           TAG=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" | jq -r .tag_name)
           VERSION=${TAG#v}
+          CURRENT=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$CASK")
+          echo "upstream: $VERSION / current: $CURRENT"
+
+          # Only touch the network for the asset when there is something to do: every asset
+          # download counts in the release download counter, and this job runs daily.
+          if [ "$CURRENT" = "$VERSION" ]; then
+            echo "Already up to date"
+            exit 0
+          fi
+
           URL="https://github.com/$REPO/releases/download/$TAG/SetMeFree-$VERSION.zip"
           TMP=$(mktemp -d)
           curl -fsSL -o "$TMP/app.zip" "$URL"
@@ -36,12 +46,6 @@ jobs:
             exit 0
           fi
 
-          CURRENT=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$CASK")
-          echo "upstream: $VERSION / current: $CURRENT"
-          if [ "$CURRENT" = "$VERSION" ] && grep -q "$SHA" "$CASK"; then
-            echo "Already up to date"
-            exit 0
-          fi
           sed -i '' "s/^  version ".*"$/  version "$VERSION"/" "$CASK"
           sed -i '' "s/^  sha256 ".*"$/  sha256 "$SHA"/" "$CASK"
           ruby -c "$CASK"

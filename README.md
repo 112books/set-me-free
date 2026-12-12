@@ -1,5 +1,7 @@
 # Set Me Free — Allibera'm!
 
+![Descàrregues](https://img.shields.io/github/downloads/112books/set-me-free/total)
+
 <img src="docs/icon.png" width="128" align="right" alt="Icona de Set Me Free: un xip amb ales">
 
 ![Panell de Set Me Free](docs/setmefree-panell.png)
